@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Game UI Tabs</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: sans-serif;
+      }
+
+      body {
+        background: #2e2e4f;
+        color: white;
+        padding: 30px;
+      }
+      .tabs {
+        width: 500px;
+        height: 200px;
+        border: 2px solid #444;
+        background: #21366b;
+      }
+
+      .tabs__nav {
+        display: flex;
+        border-bottom: 2px solid #444;
+      }
+      .tab-btn {
+        flex: 1;
+        padding: 10px;
+        text-align: center;
+        cursor: pointer;
+        background: #254d7d;
+        color: white;
+        border: none;
+        outline: none;
+      }
+
+      .tab-btn.active {
+        background: red;
+        color: white;
+        font-weight: bold;
+      }
+
+      .tabs__content {
+        padding: 15px;
+      }
+
+      .tab-content {
+        display: none;
+      }
+
+      .tab-content.active {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 1.Create Tabs. Use Game_ui_Tabs.psd template
+            don’t use plugins for execution -->
+
+    <div class="tabs">
+      <div class="tabs__nav">
+        <button class="tab-btn active" onclick="showTab(0)">Tab 1</button>
+        <button class="tab-btn" onclick="showTab(1)">Tab 2</button>
+        <button class="tab-btn" onclick="showTab(2)">Tab 3</button>
+      </div>
+
+      <div class="tab__content">
+        <div class="tab-content active">
+          <h3>Tab 1</h3>
+          <p>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptatem
+            asperiores incidunt facere rerum at cum!
+          </p>
+        </div>
+        <div class="tab-content">
+          <h3>Tab 2</h3>
+          <p>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Veniam,
+            necessitatibus?
+          </p>
+        </div>
+        <div class="tab-content">
+          <h3>Tab 3</h3>
+          <p>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptatum,
+            facere?
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function showTab(index) {
+        let buttons = document.getElementsByClassName("tab-btn");
+
+        let contents = document.getElementsByClassName("tab-content");
+
+        for (let i = 0; i < buttons.length; i++) {
+          buttons[i].classList.remove("active");
+        }
+
+        for (let i = 0; i < contents.length; i++) {
+          contents[i].classList.remove("active");
+        }
+
+        buttons[index].classList.add("active");
+        contents[index].classList.add("active");
+      }
+    </script>
+  </body>
+</html>
