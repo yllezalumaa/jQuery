@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Game UI Tabs</title>
 
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
     <style>
       * {
         box-sizing: border-box;
@@ -60,17 +62,14 @@
     </style>
   </head>
   <body>
-    <!-- 1.Create Tabs. Use Game_ui_Tabs.psd template
-            don’t use plugins for execution -->
-
     <div class="tabs">
       <div class="tabs__nav">
-        <button class="tab-btn active" onclick="showTab(0)">Tab 1</button>
-        <button class="tab-btn" onclick="showTab(1)">Tab 2</button>
-        <button class="tab-btn" onclick="showTab(2)">Tab 3</button>
+        <button class="tab-btn active" data-index="0">Tab 1</button>
+        <button class="tab-btn" data-index="1">Tab 2</button>
+        <button class="tab-btn" data-index="2">Tab 3</button>
       </div>
 
-      <div class="tab__content">
+      <div class="tabs__content">
         <div class="tab-content active">
           <h3>Tab 1</h3>
           <p>
@@ -78,40 +77,35 @@
             asperiores incidunt facere rerum at cum!
           </p>
         </div>
+
         <div class="tab-content">
           <h3>Tab 2</h3>
           <p>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Veniam,
-            necessitatibus?
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Veniam?
           </p>
         </div>
+
         <div class="tab-content">
           <h3>Tab 3</h3>
           <p>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptatum,
-            facere?
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Facere?
           </p>
         </div>
       </div>
     </div>
 
     <script>
-      function showTab(index) {
-        let buttons = document.getElementsByClassName("tab-btn");
+      $(document).ready(function () {
+        $(".tab-btn").click(function () {
+          let index = $(this).data("index");
 
-        let contents = document.getElementsByClassName("tab-content");
+          $(".tab-btn").removeClass("active");
+          $(".tab-content").removeClass("active");
 
-        for (let i = 0; i < buttons.length; i++) {
-          buttons[i].classList.remove("active");
-        }
-
-        for (let i = 0; i < contents.length; i++) {
-          contents[i].classList.remove("active");
-        }
-
-        buttons[index].classList.add("active");
-        contents[index].classList.add("active");
-      }
+          $(this).addClass("active");
+          $(".tab-content").eq(index).addClass("active");
+        });
+      });
     </script>
   </body>
 </html>
